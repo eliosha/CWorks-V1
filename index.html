@@ -1,0 +1,1324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CWorks — Web Development & Design · Kampala, Uganda</title>
+  <link rel="icon" type="image/png" href="CodeHub.png"/>
+  <meta name="description" content="CWorks is a Kampala-based web development and design agency. Responsive websites, UI/UX, brand identities for Uganda and beyond."/>
+  <meta name="theme-color" content="#c0392b"/>
+  <meta name="robots" content="index, follow"/>
+  <meta property="og:title" content="CWorks — Web Development & Design · Kampala"/>
+  <meta property="og:description" content="A Kampala-based team building responsive websites, sleek interfaces, and bold brand identities."/>
+  <meta property="og:url" content="https://cworks26.github.io/website/"/>
+  <meta property="og:type" content="website"/>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"CWorks","url":"https://cworks26.github.io/website/","description":"Kampala-based web development and design agency.","telephone":"+256788368997","address":{"@type":"PostalAddress","addressLocality":"Kampala","addressCountry":"UG"},"areaServed":["Uganda","East Africa"]}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700&family=Fira+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      /* Core palette - same hues, cleaner usage */
+      --ink:        #090d13;
+      --deep:       #0f1923;
+      --panel:      #141e2b;
+      --border:     rgba(255,255,255,0.07);
+      --crimson:    #e03d2e;
+      --crimson-dk: #b82f22;
+      --crimson-gl: rgba(224,61,46,0.25);
+      --ash:        #edeeed;
+      --ash-dim:    rgba(237,238,237,0.55);
+      --ash-faint:  rgba(237,238,237,0.22);
+      /* Light sections */
+      --paper:      #f4f3f1;
+      --paper-2:    #ebe9e7;
+      --ink-text:   #0f1923;
+      --ink-muted:  #4a5568;
+      /* Type */
+      --f-d: 'Bebas Neue', sans-serif;
+      --f-b: 'Outfit', sans-serif;
+      --f-m: 'Fira Mono', monospace;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body  { background: var(--ink); color: var(--ash); font-family: var(--f-b); overflow-x: hidden; cursor: none; }
+
+    /* Grain overlay */
+    body::after {
+      content: ''; position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");
+      pointer-events: none; z-index: 9000;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 40px; }
+
+    /* ── CURSOR ── */
+    .cursor { position: fixed; width: 10px; height: 10px; background: var(--crimson); border-radius: 50%; pointer-events: none; z-index: 9999; transform: translate(-50%,-50%); transition: width .18s, height .18s, opacity .2s; }
+    .cursor-ring { position: fixed; width: 38px; height: 38px; border: 1.5px solid rgba(224,61,46,0.45); border-radius: 50%; pointer-events: none; z-index: 9998; transform: translate(-50%,-50%); transition: border-color .2s; }
+
+    /* ══════════════════ NAV ══════════════════ */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 800;
+      padding: 24px 0;
+      transition: padding .35s var(--ease), background .35s, box-shadow .35s;
+    }
+    nav.stuck {
+      padding: 14px 0;
+      background: rgba(9,13,19,0.94);
+      backdrop-filter: blur(20px) saturate(180%);
+      box-shadow: 0 1px 0 var(--border);
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .logo {
+      font-family: var(--f-d);
+      font-size: 1.75rem;
+      letter-spacing: 0.08em;
+      color: var(--ash);
+      display: flex; align-items: center; gap: 6px;
+    }
+    .logo-dot {
+      display: inline-block; width: 7px; height: 7px;
+      background: var(--crimson); border-radius: 50%;
+      animation: pulse 2.2s ease-in-out infinite;
+    }
+    @keyframes pulse { 0%,100%{transform:scale(1);opacity:1} 50%{transform:scale(1.8);opacity:0.5} }
+
+    .nav-links { display: flex; list-style: none; gap: 38px; }
+    .nav-links a {
+      font-size: 0.74rem; font-weight: 500; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--ash-faint);
+      position: relative; transition: color .2s;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: -5px; left: 0;
+      width: 0; height: 1px; background: var(--crimson);
+      transition: width .28s var(--ease);
+    }
+    .nav-links a:hover { color: var(--ash); }
+    .nav-links a:hover::after { width: 100%; }
+
+    .nav-btn {
+      font-family: var(--f-m); font-size: 0.7rem; letter-spacing: 0.12em;
+      color: var(--ash); background: var(--crimson); border: none;
+      padding: 11px 26px; cursor: none;
+      transition: background .2s, transform .15s, box-shadow .2s;
+    }
+    .nav-btn:hover { background: var(--crimson-dk); transform: translateY(-1px); box-shadow: 0 6px 20px var(--crimson-gl); }
+
+    .hamburger { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: none; padding: 4px; }
+    .hamburger span { display: block; width: 22px; height: 2px; background: var(--ash); transition: all .22s; }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    .mobile-menu {
+      display: none; position: fixed; inset: 0; background: var(--ink);
+      z-index: 700; flex-direction: column; justify-content: center;
+      align-items: flex-start; gap: 0; padding: 0 40px;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      font-family: var(--f-d); font-size: 4rem; letter-spacing: 0.05em;
+      color: rgba(237,238,237,0.12); padding: 10px 0;
+      border-bottom: 1px solid var(--border); width: 100%;
+      transition: color .2s;
+    }
+    .mobile-menu a:hover { color: var(--crimson); }
+
+    /* ══════════════════ HERO ══════════════════ */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      position: relative; overflow: hidden;
+      padding-top: 96px;
+    }
+
+    /* Right panel — deep navy slab */
+    .hero::before {
+      content: ''; position: absolute;
+      top: 0; right: 0;
+      width: 48%; height: 100%;
+      background: var(--deep);
+      clip-path: polygon(8% 0%, 100% 0%, 100% 100%, 0% 100%);
+      z-index: 0;
+    }
+
+    .hero-img-wrap {
+      position: absolute; top: 0; right: 0;
+      width: 48%; height: 100%; z-index: 1;
+      pointer-events: none;
+    }
+    .hero-img-wrap img {
+      width: 100%; height: 100%;
+      object-fit: cover; object-position: center top;
+      mask-image: linear-gradient(to left, rgba(0,0,0,0.7) 30%, rgba(0,0,0,0.2) 70%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to left, rgba(0,0,0,0.7) 30%, rgba(0,0,0,0.2) 70%, transparent 100%);
+    }
+    .hero-img-wrap::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(to left, rgba(15,25,35,0.5) 0%, rgba(15,25,35,0.8) 60%, var(--ink) 100%);
+    }
+
+    .hero-left {
+      position: relative; z-index: 3;
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 80px 60px 80px 0;
+      animation: fadeUp .9s var(--ease) both;
+    }
+    .hero-right {
+      position: relative; z-index: 3;
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 80px 0 80px 80px;
+      animation: fadeUp .9s .18s var(--ease) both;
+    }
+
+    @keyframes fadeUp { from{opacity:0;transform:translateY(36px)} to{opacity:1;transform:translateY(0)} }
+
+    .hero-eyebrow {
+      font-family: var(--f-m); font-size: 0.65rem; letter-spacing: 0.22em;
+      text-transform: uppercase; color: var(--crimson);
+      display: flex; align-items: center; gap: 14px;
+      margin-bottom: 22px; font-weight: 500;
+    }
+    .hero-eyebrow::before { content: ''; display: block; width: 30px; height: 1px; background: var(--crimson); }
+
+    .hero-title {
+      font-family: var(--f-d);
+      font-size: clamp(4.5rem, 8.5vw, 9rem);
+      line-height: 0.88; letter-spacing: 0.03em;
+      color: var(--ash); margin-bottom: 30px;
+    }
+    .hero-title em { color: var(--crimson); font-style: normal; }
+
+    .hero-desc {
+      font-size: 1rem; color: var(--ash-dim);
+      line-height: 1.82; max-width: 360px; margin-bottom: 40px;
+    }
+
+    .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+
+    .btn-red {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: var(--crimson); color: var(--ash);
+      font-family: var(--f-b); font-size: 0.85rem; font-weight: 600;
+      padding: 14px 32px; cursor: none; border: none;
+      transition: background .2s, transform .15s, box-shadow .2s;
+    }
+    .btn-red:hover { background: var(--crimson-dk); transform: translateY(-2px); box-shadow: 0 10px 30px var(--crimson-gl); }
+
+    .btn-line {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: transparent; color: var(--ash);
+      font-family: var(--f-b); font-size: 0.85rem; font-weight: 500;
+      padding: 13px 28px; border: 1px solid rgba(255,255,255,0.18);
+      cursor: none; transition: border-color .2s, background .2s;
+    }
+    .btn-line:hover { border-color: var(--ash); background: rgba(255,255,255,0.05); }
+
+    .hero-location {
+      font-family: var(--f-m); font-size: 0.64rem;
+      color: var(--ash-faint); letter-spacing: 0.1em;
+      text-transform: uppercase; margin-top: 44px;
+    }
+    .typing-cursor { display: inline-block; width: 2px; height: 0.82em; background: var(--crimson); vertical-align: middle; margin-left: 2px; animation: blink 1s step-end infinite; }
+    @keyframes blink { 50%{opacity:0} }
+
+    /* Stats column */
+    .hero-stats { display: flex; flex-direction: column; gap: 2px; }
+    .stat-card {
+      background: rgba(9,13,19,0.6); border: 1px solid var(--border);
+      padding: 26px 30px; display: grid; grid-template-columns: auto 1fr; gap: 20px; align-items: center;
+      transition: background .2s, border-color .2s, transform .2s;
+    }
+    .stat-card:hover { background: rgba(20,30,43,0.9); border-color: rgba(224,61,46,0.3); transform: translateX(4px); }
+    .stat-card:nth-child(1){animation:fadeUp .8s .3s var(--ease) both;}
+    .stat-card:nth-child(2){animation:fadeUp .8s .42s var(--ease) both;}
+    .stat-card:nth-child(3){animation:fadeUp .8s .54s var(--ease) both;}
+    .stat-n { font-family: var(--f-d); font-size: 3.2rem; color: var(--crimson); line-height: 1; }
+    .stat-info {}
+    .stat-label { font-size: 0.9rem; font-weight: 600; color: var(--ash); }
+    .stat-sub { font-size: 0.72rem; color: var(--ash-faint); margin-top: 3px; }
+
+    /* Scroll hint */
+    .scroll-hint {
+      position: absolute; bottom: 40px; left: 50%;
+      transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      z-index: 2; animation: fadeUp 1s .9s var(--ease) both;
+    }
+    .scroll-hint span { font-family: var(--f-m); font-size: 0.56rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ash-faint); }
+    .scroll-line { width: 1px; height: 44px; background: linear-gradient(to bottom, var(--crimson), transparent); animation: sline 1.8s ease-in-out infinite; }
+    @keyframes sline { 0%,100%{opacity:.3} 50%{opacity:1} }
+
+    /* ══════════════════ MARQUEE ══════════════════ */
+    .marquee-strip { background: var(--crimson); padding: 14px 0; overflow: hidden; }
+    .marquee-track { display: flex; animation: mq 24s linear infinite; width: max-content; }
+    .marquee-track:hover { animation-play-state: paused; }
+    @keyframes mq { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+    .marquee-item { white-space: nowrap; font-family: var(--f-d); font-size: 1rem; letter-spacing: 0.2em; color: rgba(237,238,237,0.9); padding: 0 44px; }
+    .msep { color: rgba(237,238,237,0.35); }
+
+    /* ══════════════════ SECTION COMMON ══════════════════ */
+    .section { padding: 120px 0; }
+    .sec-tag {
+      font-family: var(--f-m); font-size: 0.65rem; letter-spacing: 0.22em;
+      text-transform: uppercase; color: var(--crimson);
+      display: flex; align-items: center; gap: 12px;
+      margin-bottom: 16px; font-weight: 500;
+    }
+    .sec-tag::before { content: ''; display: block; width: 24px; height: 1px; background: var(--crimson); }
+    .sec-heading {
+      font-family: var(--f-d);
+      font-size: clamp(2.6rem, 5.5vw, 4.8rem);
+      letter-spacing: 0.04em; line-height: 0.92;
+      margin-bottom: 22px;
+    }
+
+    /* ══════════════════ ABOUT ══════════════════ */
+    .about { background: var(--paper); }
+    .about .sec-tag { color: var(--crimson); }
+    .about .sec-tag::before { background: var(--crimson); }
+    .about .sec-heading { color: var(--ink-text); }
+
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+
+    .about-text p { font-size: 1rem; color: var(--ink-muted); line-height: 1.88; margin-bottom: 18px; }
+    .about-origin {
+      font-family: var(--f-m); font-size: 0.7rem !important; letter-spacing: 0.1em;
+      color: var(--crimson) !important; border-top: 1px solid rgba(224,61,46,0.25);
+      padding-top: 20px; margin-top: 28px; font-weight: 500;
+    }
+
+    /* Tech section — open, breathable */
+    .tech-section { margin-top: 56px; }
+    .tech-section-label {
+      font-family: var(--f-m); font-size: 0.6rem; letter-spacing: 0.22em;
+      text-transform: uppercase; color: var(--ink-muted);
+      margin-bottom: 28px; display: flex; align-items: center; gap: 12px;
+    }
+    .tech-section-label::after { content: ''; flex: 1; height: 1px; background: rgba(0,0,0,0.1); }
+    .tech-grid {
+      display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; margin-bottom: 48px;
+    }
+    .tech-pill {
+      display: flex; flex-direction: column; align-items: center; gap: 10px;
+      padding: 22px 10px;
+      border: 1px solid rgba(0,0,0,0.08); background: #fff;
+      font-size: 0.68rem; font-weight: 500; color: var(--ink-muted);
+      transition: border-color .2s, color .2s, box-shadow .2s, transform .18s;
+      cursor: default;
+    }
+    .tech-pill img { width: 28px; height: 28px; }
+    .tech-pill:hover {
+      border-color: var(--crimson); color: var(--ink-text);
+      box-shadow: 0 4px 20px rgba(224,61,46,0.1);
+      transform: translateY(-3px);
+    }
+
+    /* About stats strip */
+    .about-nums {
+      display: grid; grid-template-columns: repeat(3,1fr);
+      gap: 1px; background: rgba(0,0,0,0.08);
+      border: 1px solid rgba(0,0,0,0.08);
+    }
+    .anum { background: var(--paper); padding: 28px 16px; text-align: center; }
+    .anum-val { font-family: var(--f-d); font-size: 2.8rem; color: var(--crimson); line-height: 1; margin-bottom: 6px; }
+    .anum-lbl { font-size: 0.7rem; color: var(--ink-muted); letter-spacing: 0.08em; text-transform: uppercase; }
+
+    /* ══════════════════ TEAM ══════════════════ */
+    .team { background: var(--ink); }
+    .team .sec-heading { color: var(--ash); }
+
+    .team-intro {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 60px;
+      align-items: end; margin-bottom: 64px;
+    }
+    .team-desc { font-size: 0.95rem; color: var(--ash-dim); line-height: 1.82; align-self: end; }
+    .team-pause-btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: var(--f-m); font-size: 0.65rem; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--ash-faint);
+      border: 1px solid rgba(255,255,255,0.12);
+      background: transparent; padding: 9px 18px;
+      cursor: none; margin-top: 20px;
+      transition: color .2s, border-color .2s;
+    }
+    .team-pause-btn:hover { color: var(--crimson); border-color: var(--crimson); }
+
+    .team-row-top { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; margin-bottom: 14px; }
+    .team-row-bottom { display: grid; grid-template-columns: repeat(4,1fr); gap: 14px; }
+
+    .team-card {
+      position: relative; aspect-ratio: 10 / 12; overflow: hidden;
+      background: var(--panel); border: 1px solid rgba(255,255,255,0.06);
+      cursor: none;
+      opacity: 0; transform: translateY(36px) scale(0.97);
+    }
+    .team-card.entered {
+      transition: opacity .7s var(--ease), transform .7s var(--ease);
+      opacity: 1; transform: translateY(0) scale(1);
+    }
+    .card-photo { position: absolute; inset: 0; z-index: 1; }
+    .card-photo img {
+      width: 100%; height: 100%;
+      object-fit: cover; object-position: top center;
+      filter: grayscale(15%) brightness(0.78);
+    }
+    .card-photo::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(9,13,19,0.9) 0%, rgba(9,13,19,0.3) 50%, transparent 100%);
+    }
+    .card-details {
+      position: absolute; inset: 0; z-index: 2;
+      display: flex; flex-direction: column; justify-content: flex-end;
+      padding: 22px 18px;
+      background: rgba(15,25,35,0.95);
+      opacity: 0; transition: opacity .7s ease;
+    }
+    .card-details.visible { opacity: 1; }
+    .card-num {
+      position: absolute; top: 12px; right: 14px;
+      font-family: var(--f-d); font-size: 2.4rem;
+      color: rgba(224,61,46,0.15); line-height: 1; z-index: 3;
+    }
+    .card-top-bar {
+      position: absolute; top: 0; left: 0;
+      width: 100%; height: 2px; background: var(--crimson); z-index: 4;
+      transform: scaleX(0); transform-origin: left;
+      transition: transform .5s var(--ease);
+    }
+    .team-card.entered .card-top-bar { transform: scaleX(1); }
+
+    .card-avatar-small {
+      width: 40px; height: 40px; border-radius: 50%;
+      border: 1.5px solid var(--crimson); margin-bottom: 10px; object-fit: cover;
+    }
+    .card-name { font-size: 0.9rem; font-weight: 600; color: var(--ash); margin-bottom: 6px; line-height: 1.2; }
+    .card-bio { font-size: 0.7rem; color: var(--ash-dim); line-height: 1.62; margin-bottom: 12px; }
+    .card-links { display: flex; gap: 6px; }
+    .card-link {
+      font-family: var(--f-m); font-size: 0.56rem; letter-spacing: 0.08em;
+      color: var(--ash-faint); border: 1px solid rgba(255,255,255,0.1);
+      padding: 4px 9px; transition: all .2s;
+    }
+    .card-link:hover { color: var(--ash); border-color: var(--crimson); background: rgba(224,61,46,0.1); }
+
+    .card-name-strip {
+      position: absolute; bottom: 0; left: 0; right: 0; z-index: 2;
+      padding: 12px 16px;
+      background: linear-gradient(to top, rgba(9,13,19,0.92) 0%, transparent 100%);
+    }
+    .card-name-strip h3 { font-family: var(--f-d); font-size: 1.05rem; letter-spacing: 0.04em; color: var(--ash); }
+    .card-name-strip span { font-family: var(--f-m); font-size: 0.58rem; color: var(--crimson); letter-spacing: 0.1em; text-transform: uppercase; }
+
+    .team-card:hover .card-details { opacity: 1; }
+    .team-card:hover .card-name-strip { opacity: 0; }
+
+    /* ══════════════════ SERVICES ══════════════════ */
+    .services { background: var(--paper); }
+    .services .sec-tag { color: var(--crimson); }
+    .services .sec-tag::before { background: var(--crimson); }
+    .services .sec-heading { color: var(--ink-text); }
+
+    .services-layout { display: grid; grid-template-columns: 260px 1fr; gap: 80px; align-items: start; }
+    .services-sticky { position: sticky; top: 120px; }
+    .services-blurb { font-size: 0.93rem; color: var(--ink-muted); line-height: 1.82; margin-bottom: 32px; }
+    .services-big { font-family: var(--f-d); font-size: 5.5rem; color: rgba(224,61,46,0.13); line-height: 1; margin-top: 12px; }
+
+    .services-list { display: flex; flex-direction: column; gap: 1px; background: rgba(0,0,0,0.07); border: 1px solid rgba(0,0,0,0.07); }
+    .svc {
+      background: #fff; padding: 36px 40px;
+      display: grid; grid-template-columns: 52px 1fr auto;
+      gap: 24px; align-items: start;
+      transition: background .22s; position: relative; overflow: hidden;
+    }
+    .svc::before {
+      content: ''; position: absolute; top: 0; left: 0;
+      width: 3px; height: 100%; background: var(--crimson);
+      transform: scaleY(0); transition: transform .3s var(--ease);
+    }
+    .svc:hover { background: #fafaf9; }
+    .svc:hover::before { transform: scaleY(1); }
+    .svc-num { font-family: var(--f-d); font-size: 1.9rem; color: rgba(224,61,46,0.22); line-height: 1; transition: color .22s; }
+    .svc:hover .svc-num { color: var(--crimson); }
+    .svc-name { font-size: 1.05rem; font-weight: 600; color: var(--ink-text); margin-bottom: 8px; }
+    .svc-desc { font-size: 0.81rem; color: var(--ink-muted); line-height: 1.72; margin-bottom: 12px; }
+    .svc-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+    .stag { font-family: var(--f-m); font-size: 0.58rem; letter-spacing: 0.06em; color: #6b7fa0; border: 1px solid rgba(107,127,160,0.28); padding: 3px 9px; }
+    .svc-status { display: flex; align-items: center; gap: 6px; font-size: 0.64rem; color: rgba(0,0,0,0.28); margin-top: 8px; }
+    .dot-g { width: 5px; height: 5px; border-radius: 50%; background: #4a9d6f; box-shadow: 0 0 6px rgba(74,157,111,0.5); flex-shrink: 0; }
+    .svc-action { align-self: center; }
+    .svc-link { display: inline-flex; align-items: center; gap: 6px; font-size: 0.72rem; color: rgba(0,0,0,0.2); transition: color .2s; white-space: nowrap; }
+    .svc:hover .svc-link { color: var(--crimson); }
+
+    /* ══════════════════ CONTACT + FAQ (combined) ══════════════════ */
+    .contact { background: var(--deep); }
+    .contact .sec-heading { color: var(--ash); }
+
+    .contact-main-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start;
+    }
+
+    .contact-left {}
+    .contact-intro-text { font-size: 0.93rem; color: var(--ash-dim); line-height: 1.82; margin-bottom: 28px; }
+
+    /* Contact links */
+    .clinks { display: flex; flex-direction: column; margin-bottom: 44px; }
+    .clink {
+      display: flex; align-items: center; gap: 14px;
+      padding: 13px 0; border-bottom: 1px solid var(--border);
+      font-size: 0.85rem; color: rgba(237,238,237,0.4);
+      transition: color .2s, gap .2s; cursor: none;
+    }
+    .clink:first-child { border-top: 1px solid var(--border); }
+    .clink:hover { color: var(--ash); gap: 18px; }
+    .clink-icon {
+      width: 34px; height: 34px; border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.1);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; font-size: 0.82rem;
+      transition: border-color .2s, background .2s;
+    }
+    .clink:hover .clink-icon { border-color: var(--crimson); background: rgba(224,61,46,0.1); }
+
+    /* FAQ inside contact */
+    .contact-faq {}
+    .contact-faq-label {
+      font-family: var(--f-m); font-size: 0.62rem; letter-spacing: 0.18em;
+      color: var(--crimson); margin-bottom: 12px;
+    }
+    .faq-list { display: flex; flex-direction: column; }
+    .faq-item { border-bottom: 1px solid rgba(255,255,255,0.06); }
+    .faq-item:first-child { border-top: 1px solid rgba(255,255,255,0.06); }
+    .faq-q {
+      display: flex; justify-content: space-between; align-items: center; gap: 16px;
+      padding: 16px 0; cursor: none;
+      font-size: 0.88rem; font-weight: 500; color: rgba(237,238,237,0.55);
+      transition: color .2s; user-select: none;
+    }
+    .faq-q:hover { color: var(--ash); }
+    .faq-icon {
+      width: 24px; height: 24px; border-radius: 50%; flex-shrink: 0;
+      border: 1px solid rgba(255,255,255,0.12);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.9rem; color: var(--ash-faint);
+      transition: all .28s var(--ease);
+    }
+    .faq-item.open .faq-icon { background: var(--crimson); border-color: var(--crimson); color: #fff; transform: rotate(45deg); }
+    .faq-a { max-height: 0; overflow: hidden; transition: max-height .4s var(--ease), padding .3s; }
+    .faq-item.open .faq-a { max-height: 200px; padding-bottom: 16px; }
+    .faq-a p { font-size: 0.82rem; color: var(--ash-dim); line-height: 1.76; padding-left: 12px; border-left: 2px solid var(--crimson); }
+
+    /* Right: form */
+    .contact-right {}
+    .frow-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .frow { margin-bottom: 24px; }
+    .flabel {
+      display: block; font-family: var(--f-m); font-size: 0.58rem;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      color: rgba(255,255,255,0.22); margin-bottom: 10px;
+    }
+    .finput, .ftextarea {
+      width: 100%; background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.09); color: var(--ash);
+      font-family: var(--f-b); font-size: 0.9rem;
+      padding: 13px 16px; outline: none;
+      transition: border-color .2s, background .2s;
+    }
+    .finput::placeholder, .ftextarea::placeholder { color: rgba(237,238,237,0.15); }
+    .finput:focus, .ftextarea:focus { border-color: var(--crimson); background: rgba(224,61,46,0.04); }
+    .ftextarea { resize: vertical; min-height: 120px; }
+    .ferr { font-size: 0.68rem; color: #f1948a; margin-top: 4px; min-height: 1em; display: block; }
+    .form-fb { font-size: 0.82rem; padding: 12px 16px; margin-bottom: 20px; display: none; }
+    .form-fb.ok { background: rgba(74,157,111,0.07); color: #58d68d; border-left: 2px solid #58d68d; }
+    .form-fb.err { background: rgba(224,61,46,0.07); color: #f1948a; border-left: 2px solid var(--crimson); }
+    .form-submit-row { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+    .form-note-small { font-family: var(--f-m); font-size: 0.62rem; color: rgba(255,255,255,0.18); letter-spacing: 0.06em; }
+
+    /* Remove old/unused styles */
+    .form-card, .contact-grid, .contact-top, .contact-form-wrap,
+    .contact-form-header, .contact-form-fields, .faq-layout,
+    .faq-sticky, .faq-lead { display: contents; }
+
+    /* ══════════════════ FOOTER ══════════════════ */
+    footer {
+      background: var(--ink); border-top: 1px solid var(--border);
+      padding: 52px 0 32px;
+    }
+    .foot-inner { display: flex; justify-content: space-between; align-items: flex-start; gap: 40px; flex-wrap: wrap; margin-bottom: 44px; }
+    .foot-logo { font-family: var(--f-d); font-size: 1.55rem; letter-spacing: 0.08em; color: var(--ash); margin-bottom: 10px; }
+    .foot-sub { font-size: 0.8rem; color: rgba(237,238,237,0.26); margin-bottom: 6px; }
+    .foot-origin { font-family: var(--f-m); font-size: 0.65rem; color: var(--crimson); letter-spacing: 0.08em; }
+    .foot-nav { display: flex; gap: 28px; align-items: center; flex-wrap: wrap; }
+    .flink { font-size: 0.76rem; color: rgba(237,238,237,0.26); letter-spacing: 0.06em; transition: color .2s; }
+    .flink:hover { color: var(--ash); }
+    .foot-copy { font-family: var(--f-m); font-size: 0.62rem; color: rgba(237,238,237,0.16); letter-spacing: 0.08em; border-top: 1px solid var(--border); padding-top: 24px; }
+
+    /* ══════════════════ REVEAL ANIMATION ══════════════════ */
+    .r { opacity: 0; transform: translateY(24px); transition: opacity .65s var(--ease), transform .65s var(--ease); }
+    .r.in { opacity: 1; transform: translateY(0); }
+    .d1{transition-delay:.1s} .d2{transition-delay:.2s} .d3{transition-delay:.3s}
+
+    /* ══════════════════ RESPONSIVE ══════════════════ */
+    @media (max-width: 1024px) {
+      .hero { grid-template-columns: 1fr; min-height: auto; padding: 130px 0 70px; }
+      .hero::before { display: none; }
+      .hero-img-wrap { display: none; }
+      .hero-left { padding: 0; }
+      .hero-right { padding: 48px 0 0; }
+      .about-grid { grid-template-columns: 1fr; gap: 48px; }
+      .services-layout { grid-template-columns: 1fr; gap: 48px; }
+      .services-sticky { position: static; }
+      .svc { grid-template-columns: 50px 1fr; }
+      .svc-action { display: none; }
+      .faq-layout { grid-template-columns: 1fr; gap: 48px; }
+      .faq-sticky { position: static; }
+      .contact-main-grid { grid-template-columns: 1fr; gap: 56px; }
+      .contact-top { grid-template-columns: 1fr; gap: 48px; }
+      .contact-form-header { grid-template-columns: 1fr; gap: 16px; }
+      .team-row-top { grid-template-columns: repeat(3,1fr); }
+      .team-row-bottom { grid-template-columns: repeat(4,1fr); }
+    }
+    @media (max-width: 900px) {
+      .nav-links, .nav-btn { display: none; }
+      .hamburger { display: flex; }
+      .team-row-top { grid-template-columns: repeat(3,1fr); }
+      .team-row-bottom { grid-template-columns: repeat(2,1fr); }
+      .frow-pair { grid-template-columns: 1fr; gap: 0; }
+    }
+    @media (max-width: 768px) {
+      .team-intro { grid-template-columns: 1fr; gap: 24px; }
+      .team-row-top { grid-template-columns: repeat(2,1fr); }
+      .section { padding: 80px 0; }
+      .hero-title { font-size: 4rem; }
+      .svc { padding: 24px 20px; grid-template-columns: 42px 1fr; gap: 14px; }
+      body { cursor: auto; }
+      .cursor, .cursor-ring { display: none; }
+      .contact-form-fields { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 520px) {
+      .team-row-top, .team-row-bottom { grid-template-columns: 1fr 1fr; }
+      .tech-grid { grid-template-columns: repeat(2,1fr); }
+      .hero-title { font-size: 3.2rem; }
+      .hero-btns { flex-direction: column; }
+      .container { padding: 0 20px; }
+      .contact-form-fields { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="container nav-inner">
+    <a href="#hero" class="logo">CW<span class="logo-dot"></span>RKS</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#team">Team</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="#contact" class="nav-btn">Get In Touch</a>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about">About</a>
+  <a href="#team">Team</a>
+  <a href="#services">Services</a>
+  <a href="#contact">Contact</a>
+</div>
+
+<!-- ══════════ HERO ══════════ -->
+<section class="hero" id="hero">
+  <div class="hero-img-wrap" aria-hidden="true">
+    <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=1200&q=80&auto=format&fit=crop" alt="" loading="eager"/>
+  </div>
+
+  <div class="hero-left">
+    <div class="container">
+      <p class="hero-eyebrow">Kampala, Uganda &nbsp;·&nbsp; Est. 2024</p>
+      <h1 class="hero-title">WE<br/>BUILD<br/><em>REAL<br/>THINGS.</em></h1>
+      <p class="hero-desc">CWorks is a Kampala-based team of developers — websites, interfaces, scripts, and systems. Clean code. Honest collaboration. Shipped products.</p>
+      <div class="hero-btns">
+        <a href="#services" class="btn-red"><i class="fa-solid fa-briefcase" aria-hidden="true"></i> Our Services</a>
+        <a href="#team" class="btn-line">Meet the Team →</a>
+      </div>
+      <p class="hero-location">📍 Proudly Ugandan 🇺🇬 &nbsp;·&nbsp; <span id="typing-text"></span><span class="typing-cursor" aria-hidden="true"></span></p>
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+
+
+<!-- ══════════ ABOUT ══════════ -->
+<section class="section about" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-text r">
+        <p class="sec-tag">About us</p>
+        <h2 class="sec-heading">WE BUILD.<br/>WE SHIP.</h2>
+        <p>CWorks is a Ugandan team of developers delivering real digital solutions — from building responsive websites and designing clean user interfaces to automating workflows and teaching practical tech skills.</p>
+        <p>We began as a group of learners, and that spirit still defines how we work today: with honesty, teamwork, creativity, and genuine care for every project we ship.</p>
+        <p>We understand the needs of local businesses, students, startups, and growing brands because we come from the same environment. Whether you're running a small business in Kampala, building a personal brand, or bringing a new idea to life — CWorks is the team to build it with you.</p>
+        <p class="about-origin">🇺🇬 Built in Uganda — from Kampala to the world.</p>
+      </div>
+      <div class="r d2">
+        <div class="tech-section">
+          <p class="tech-section-label">Technologies we use</p>
+          <div class="tech-grid">
+            <div class="tech-pill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" alt="Python"/>Python</div>
+            <div class="tech-pill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg" alt="Java"/>Java</div>
+            <div class="tech-pill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg" alt="HTML5"/>HTML</div>
+            <div class="tech-pill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg" alt="CSS3"/>CSS</div>
+            <div class="tech-pill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg" alt="JavaScript"/>JS</div>
+            <div class="tech-pill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/figma/figma-original.svg" alt="Figma"/>Figma</div>
+            <div class="tech-pill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/php/php-original.svg" alt="PHP"/>PHP</div>
+            <div class="tech-pill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg" alt="MySQL"/>MySQL</div>
+          </div>
+          <div class="about-nums">
+            <div class="anum"><div class="anum-val">7</div><div class="anum-lbl">Members</div></div>
+            <div class="anum"><div class="anum-val">Live</div><div class="anum-lbl">Projects</div></div>
+            <div class="anum"><div class="anum-val">∞</div><div class="anum-lbl">Curiosity</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ TEAM ══════════ -->
+<section class="section team" id="team">
+  <div class="container">
+    <div class="team-intro r">
+      <div>
+        <p class="sec-tag">The Team</p>
+        <h2 class="sec-heading">THE PEOPLE<br/>BEHIND CWORKS</h2>
+        <button class="team-pause-btn" id="teamPauseBtn" aria-label="Pause team animation">
+          <span class="pause-icon" id="pauseIcon">⏸</span>
+          <span id="pauseLabel">Pause Animation</span>
+        </button>
+      </div>
+      <p class="team-desc">Seven curious developers, each bringing their own background and ideas to the table. Tap a card to pause its cycle. Hover any card to preview details.</p>
+    </div>
+
+    <!-- ROW 1: 3 members -->
+    <div class="team-row-top">
+
+      <div class="team-card" data-index="0">
+        <div class="card-top-bar"></div>
+        <div class="card-num">01</div>
+        <div class="card-photo">
+          <img src="https://github.com/FrostyDot512.png" alt="Anwaar Batala"/>
+        </div>
+        <div class="card-name-strip">
+          <span>01 / 07</span>
+          <h3>Anwaar Batala</h3>
+        </div>
+        <div class="card-details">
+          <img class="card-avatar-small" src="https://github.com/FrostyDot512.png" alt="Anwaar Batala"/>
+          <div class="card-name">Anwaar Batala</div>
+          <div class="card-bio">Passionate about coding — loves turning ideas into real-life solutions through clean, purposeful code.</div>
+          <div class="card-links">
+            <a href="https://github.com/FrostyDot512" class="card-link" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://www.linkedin.com/in/anwaar-batala-46069a362/" class="card-link" target="_blank" rel="noopener">LinkedIn</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="team-card" data-index="1">
+        <div class="card-top-bar"></div>
+        <div class="card-num">02</div>
+        <div class="card-photo">
+          <img src="https://github.com/GrandMaster142.png" alt="Benjamin Ongom"/>
+        </div>
+        <div class="card-name-strip">
+          <span>02 / 07</span>
+          <h3>Benjamin Ongom</h3>
+        </div>
+        <div class="card-details">
+          <img class="card-avatar-small" src="https://github.com/GrandMaster142.png" alt="Benjamin Ongom"/>
+          <div class="card-name">Benjamin Ongom</div>
+          <div class="card-bio">UI/UX designer focused on simple, intuitive and meaningful digital experiences that users love.</div>
+          <div class="card-links">
+            <a href="https://github.com/GrandMaster142" class="card-link" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://www.linkedin.com/in/benjamin-ongom-a2a5672a6/" class="card-link" target="_blank" rel="noopener">LinkedIn</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="team-card" data-index="2">
+        <div class="card-top-bar"></div>
+        <div class="card-num">03</div>
+        <div class="card-photo">
+          <img src="https://github.com/eliosha.png" alt="Elisha Benjamin"/>
+        </div>
+        <div class="card-name-strip">
+          <span>03 / 07</span>
+          <h3>Elisha Benjamin</h3>
+        </div>
+        <div class="card-details">
+          <img class="card-avatar-small" src="https://github.com/eliosha.png" alt="Elisha Benjamin"/>
+          <div class="card-name">Elisha Benjamin</div>
+          <div class="card-bio">Creates responsive websites combining simplicity, performance, and modern design principles.</div>
+          <div class="card-links">
+            <a href="https://github.com/eliosha" class="card-link" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://www.linkedin.com/in/elisha-mukisa-5b5963402/" class="card-link" target="_blank" rel="noopener">LinkedIn</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ROW 2: 4 members -->
+    <div class="team-row-bottom">
+
+      <div class="team-card" data-index="3">
+        <div class="card-top-bar"></div>
+        <div class="card-num">04</div>
+        <div class="card-photo">
+          <img src="https://github.com/Mrj-1007.png" alt="Jonathan Miyingo"/>
+        </div>
+        <div class="card-name-strip">
+          <span>04 / 07</span>
+          <h3>Jonathan Miyingo</h3>
+        </div>
+        <div class="card-details">
+          <img class="card-avatar-small" src="https://github.com/Mrj-1007.png" alt="Jonathan Miyingo"/>
+          <div class="card-name">Jonathan Miyingo</div>
+          <div class="card-bio">Curious developer passionate about designing and building things that make a real impact.</div>
+          <div class="card-links">
+            <a href="https://github.com/Mrj-1007" class="card-link" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://www.linkedin.com/in/jonathan-m-a0818a313/" class="card-link" target="_blank" rel="noopener">LinkedIn</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="team-card" data-index="4">
+        <div class="card-top-bar"></div>
+        <div class="card-num">05</div>
+        <div class="card-photo">
+          <img src="https://github.com/Trojannetwork.png" alt="Mark Lui"/>
+        </div>
+        <div class="card-name-strip">
+          <span>05 / 07</span>
+          <h3>Mark Lui</h3>
+        </div>
+        <div class="card-details">
+          <img class="card-avatar-small" src="https://github.com/Trojannetwork.png" alt="Mark Lui"/>
+          <div class="card-name">Mark Lui</div>
+          <div class="card-bio">Software Developer & Cloud Architect — custom desktop apps for small businesses, inventory and automation.</div>
+          <div class="card-links">
+            <a href="https://github.com/Trojannetwork" class="card-link" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://www.linkedin.com/in/lui-mark-25259339b/" class="card-link" target="_blank" rel="noopener">LinkedIn</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="team-card" data-index="5">
+        <div class="card-top-bar"></div>
+        <div class="card-num">06</div>
+        <div class="card-photo">
+          <img src="https://github.com/MOSES-LEO-tech.png" alt="Moses Leo"/>
+        </div>
+        <div class="card-name-strip">
+          <span>06 / 07</span>
+          <h3>Moses Leo</h3>
+        </div>
+        <div class="card-details">
+          <img class="card-avatar-small" src="https://github.com/MOSES-LEO-tech.png" alt="Moses Leo"/>
+          <div class="card-name">Moses Leo</div>
+          <div class="card-bio">Innovative developer combining creativity and AI to build intelligent, real-world digital solutions.</div>
+          <div class="card-links">
+            <a href="https://github.com/MOSES-LEO-tech" class="card-link" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://www.linkedin.com/in/moses-leo-04477a336/" class="card-link" target="_blank" rel="noopener">LinkedIn</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="team-card" data-index="6">
+        <div class="card-top-bar"></div>
+        <div class="card-num">07</div>
+        <div class="card-photo">
+          <img src="https://github.com/Otwiine.png" alt="Otwiine Olweny"/>
+        </div>
+        <div class="card-name-strip">
+          <span>07 / 07</span>
+          <h3>Otwiine Olweny</h3>
+        </div>
+        <div class="card-details">
+          <img class="card-avatar-small" src="https://github.com/Otwiine.png" alt="Otwiine Olweny"/>
+          <div class="card-name">Otwiine Olweny</div>
+          <div class="card-bio">Passionate about geospatial studies, web development and building impactful solutions through code.</div>
+          <div class="card-links">
+            <a href="https://github.com/Otwiine" class="card-link" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://www.linkedin.com/in/otwiine-olweny-60b871402/" class="card-link" target="_blank" rel="noopener">LinkedIn</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ SERVICES ══════════ -->
+<section class="section services" id="services">
+  <div class="container">
+    <div class="services-layout">
+      <div class="services-sticky r">
+        <p class="sec-tag">What we offer</p>
+        <h2 class="sec-heading">SERVICES<br/>WE BUILD</h2>
+        <p class="services-blurb">From concept to deployment. Clean code, practical solutions, real results for real people.</p>
+      </div>
+      <div class="services-list r d1">
+        <div class="svc">
+          <div class="svc-num">01</div>
+          <div>
+            <h3 class="svc-name"><i class="fa-solid fa-globe" style="font-size:.8rem;margin-right:8px;opacity:.5;"></i>Website Building</h3>
+            <p class="svc-desc">From design to hosting, we build clean, responsive websites tailored to your needs and get them live.</p>
+            <div class="svc-tags"><span class="stag">HTML</span><span class="stag">CSS</span><span class="stag">JavaScript</span></div>
+            <div class="svc-status"><span class="dot-g"></span> Available</div>
+          </div>
+          <div class="svc-action"><a href="web-development.html" class="svc-link">Learn More <i class="fa-solid fa-arrow-right fa-xs"></i></a></div>
+        </div>
+        <div class="svc">
+          <div class="svc-num">02</div>
+          <div>
+            <h3 class="svc-name"><i class="fa-solid fa-mobile-screen" style="font-size:.8rem;margin-right:8px;opacity:.5;"></i>UI / UX Design</h3>
+            <p class="svc-desc">Thoughtful interfaces that look great and feel intuitive. Designed with the user in mind from the first sketch.</p>
+            <div class="svc-tags"><span class="stag">Figma</span><span class="stag">CSS</span><span class="stag">Responsive</span></div>
+            <div class="svc-status"><span class="dot-g"></span> Available</div>
+          </div>
+          <div class="svc-action"><a href="ui-ux-design.html" class="svc-link">Learn More <i class="fa-solid fa-arrow-right fa-xs"></i></a></div>
+        </div>
+        <div class="svc">
+          <div class="svc-num">03</div>
+          <div>
+            <h3 class="svc-name"><i class="fa-solid fa-paintbrush" style="font-size:.8rem;margin-right:8px;opacity:.5;"></i>Graphic Design</h3>
+            <p class="svc-desc">Logos, brand identities, social media assets, and print-ready materials. Visual communication that makes your brand stand out.</p>
+            <div class="svc-tags"><span class="stag">Figma</span><span class="stag">Branding</span><span class="stag">Print</span></div>
+            <div class="svc-status"><span class="dot-g"></span> Available</div>
+          </div>
+          <div class="svc-action"><a href="graphic-design.html" class="svc-link">Learn More <i class="fa-solid fa-arrow-right fa-xs"></i></a></div>
+        </div>
+        <div class="svc">
+          <div class="svc-num">04</div>
+          <div>
+            <h3 class="svc-name"><i class="fa-solid fa-database" style="font-size:.8rem;margin-right:8px;opacity:.5;"></i>Database Management</h3>
+            <p class="svc-desc">Custom database systems designed, built, and managed for your business. Structured storage, fast queries, reliable data.</p>
+            <div class="svc-tags"><span class="stag">MySQL</span><span class="stag">PHP</span><span class="stag">Python</span></div>
+            <div class="svc-status"><span class="dot-g"></span> Available</div>
+          </div>
+          <div class="svc-action"><a href="database-management.html" class="svc-link">Learn More <i class="fa-solid fa-arrow-right fa-xs"></i></a></div>
+        </div>
+        <div class="svc">
+          <div class="svc-num">05</div>
+          <div>
+            <h3 class="svc-name"><i class="fa-solid fa-server" style="font-size:.8rem;margin-right:8px;opacity:.5;"></i>System Building</h3>
+            <p class="svc-desc">Custom desktop and web-based systems — inventory management, booking platforms, internal tools. Built to exact spec.</p>
+            <div class="svc-tags"><span class="stag">PHP</span><span class="stag">MySQL</span><span class="stag">Python</span></div>
+            <div class="svc-status"><span class="dot-g"></span> Available</div>
+          </div>
+          <div class="svc-action"><a href="system-building.html" class="svc-link">Learn More <i class="fa-solid fa-arrow-right fa-xs"></i></a></div>
+        </div>
+        <div class="svc">
+          <div class="svc-num">06</div>
+          <div>
+            <h3 class="svc-name"><i class="fa-solid fa-handshake" style="font-size:.8rem;margin-right:8px;opacity:.5;"></i>Got Something Else?</h3>
+            <p class="svc-desc">Have a project idea that doesn't fit neatly into a box? Reach out — we're always open to a conversation.</p>
+            <div class="svc-tags"><span class="stag">Let's Talk</span></div>
+            <div class="svc-status"><span class="dot-g"></span> Get in Touch</div>
+          </div>
+          <div class="svc-action"><a href="#contact" class="svc-link">Contact Us <i class="fa-solid fa-arrow-right fa-xs"></i></a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ CONTACT + FAQ ══════════ -->
+<section class="section contact" id="contact">
+  <div class="container">
+
+    <div class="r" style="margin-bottom:56px;">
+      <p class="sec-tag">Get in touch</p>
+      <h2 class="sec-heading">SAY HELLO.</h2>
+    </div>
+
+    <div class="contact-main-grid">
+
+      <!-- LEFT: social links + FAQ -->
+      <div class="contact-left r">
+        <p class="contact-intro-text">Whether you have a project idea, a question, or just want to say hi — we're always happy to connect.</p>
+
+        <div class="clinks">
+          <a href="https://www.instagram.com/thecodehub26/" class="clink" target="_blank" rel="noopener">
+            <span class="clink-icon"><i class="fa-brands fa-instagram" style="color:#E1306C;"></i></span>
+            Follow us on Instagram
+          </a>
+          <a href="https://www.linkedin.com/company/codehub26/" class="clink" target="_blank" rel="noopener">
+            <span class="clink-icon"><i class="fa-brands fa-linkedin" style="color:#0A66C2;"></i></span>
+            Follow us on LinkedIn
+          </a>
+          <a href="tel:+256788368997" class="clink">
+            <span class="clink-icon"><i class="fa-solid fa-phone"></i></span>
+            +256 788 368 997
+          </a>
+          <a href="https://wa.me/256788368997" class="clink" target="_blank" rel="noopener">
+            <span class="clink-icon"><i class="fa-brands fa-whatsapp" style="color:#25D366;"></i></span>
+            Chat on WhatsApp
+          </a>
+          <a href="https://g.page/r/CXH2-fsHKeH0EBM/review" class="clink" target="_blank" rel="noopener">
+            <span class="clink-icon"><i class="fa-solid fa-star" style="color:#FBBC04;"></i></span>
+            Leave us a Google Review
+          </a>
+        </div>
+
+        <!-- FAQ lives here, below the links -->
+        <div class="contact-faq">
+          <p class="contact-faq-label">// FAQ</p>
+          <div class="faq-list">
+            <div class="faq-item">
+              <div class="faq-q" role="button" tabindex="0" aria-expanded="false">
+                <span>How long does a website take to build?</span>
+                <span class="faq-icon">+</span>
+              </div>
+              <div class="faq-a"><p>It depends on the scope. A landing page can be ready in 3–5 days. A multi-page site with custom features typically takes 1–3 weeks. We give you a clear timeline before we start.</p></div>
+            </div>
+            <div class="faq-item">
+              <div class="faq-q" role="button" tabindex="0" aria-expanded="false">
+                <span>Do I need to provide the content?</span>
+                <span class="faq-icon">+</span>
+              </div>
+              <div class="faq-a"><p>You can, but you don't have to. If you have text, images, and branding ready — great. If not, we can help so nothing holds up the build.</p></div>
+            </div>
+            <div class="faq-item">
+              <div class="faq-q" role="button" tabindex="0" aria-expanded="false">
+                <span>Can you update my existing site?</span>
+                <span class="faq-icon">+</span>
+              </div>
+              <div class="faq-a"><p>Yes — small fix, new page, or a bigger redesign — we can work with what you already have. Just share access and tell us what needs changing.</p></div>
+            </div>
+            <div class="faq-item">
+              <div class="faq-q" role="button" tabindex="0" aria-expanded="false">
+                <span>What do I need to get started?</span>
+                <span class="faq-icon">+</span>
+              </div>
+              <div class="faq-a"><p>Just reach out with a brief description of what you want. We'll have a quick chat, understand your goals, and walk you through everything from there.</p></div>
+            </div>
+            <div class="faq-item">
+              <div class="faq-q" role="button" tabindex="0" aria-expanded="false">
+                <span>Do you offer ongoing maintenance?</span>
+                <span class="faq-icon">+</span>
+              </div>
+              <div class="faq-a"><p>Yes. We offer ongoing support for sites we build — updates, bug fixes, content changes. We can work out a simple arrangement that fits your budget.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: form -->
+      <div class="contact-right r d1">
+        <form id="contact-form" action="https://api.web3forms.com/submit" method="POST" novalidate>
+          <input type="hidden" name="access_key" value="dd3dd29d-fc75-4ea5-b907-18526ad695c6"/>
+          <input type="hidden" name="redirect" value="false"/>
+          <input type="hidden" name="subject" value="New message from CWorks website"/>
+          <input type="hidden" name="from_name" value="CWorks Website"/>
+          <div class="frow-pair">
+            <div class="frow">
+              <label class="flabel" for="cn">Your Name</label>
+              <input class="finput" type="text" id="cn" name="name" placeholder="Alex Johnson" autocomplete="name" required/>
+              <span class="ferr" id="nerr"></span>
+            </div>
+            <div class="frow">
+              <label class="flabel" for="ce">Email Address</label>
+              <input class="finput" type="email" id="ce" name="email" placeholder="alex@example.com" autocomplete="email" required/>
+              <span class="ferr" id="eerr"></span>
+            </div>
+          </div>
+          <div class="frow">
+            <label class="flabel" for="cp">Phone Number</label>
+            <input class="finput" type="tel" id="cp" name="phone" placeholder="+256 700 000 000" autocomplete="tel" required/>
+            <span class="ferr" id="perr"></span>
+          </div>
+          <div class="frow">
+            <label class="flabel" for="cs">Service Interested In</label>
+            <input class="finput" type="text" id="cs" name="service" placeholder="e.g. Website Building, UI/UX..."/>
+          </div>
+          <div class="frow">
+            <label class="flabel" for="cm">Your Message</label>
+            <textarea class="ftextarea" id="cm" name="message" placeholder="Hey CWorks! I'd love to..." rows="5" required></textarea>
+            <span class="ferr" id="merr"></span>
+          </div>
+          <div id="form-fb" class="form-fb"></div>
+          <div class="form-submit-row">
+            <button type="submit" id="fsub" class="btn-red" style="width:100%;justify-content:center;">
+              <i class="fa-solid fa-paper-plane"></i> Send Message
+            </button>
+          </div>
+          <p class="form-note-small" style="margin-top:12px;">We reply within 24 hours 🇺🇬</p>
+        </form>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="foot-inner">
+      <div>
+        <div class="foot-logo">CW<span style="color:var(--crimson);">·</span>RKS</div>
+        <p class="foot-sub">Learning, Building, and Growing Together.</p>
+        <p class="foot-origin">🇺🇬 Proudly built in Kampala, Uganda</p>
+      </div>
+      <nav aria-label="Footer navigation">
+        <div class="foot-nav">
+          <a href="#about" class="flink">About</a>
+          <a href="#team" class="flink">Team</a>
+          <a href="#services" class="flink">Services</a>
+          <a href="#contact" class="flink">Contact</a>
+        </div>
+      </nav>
+    </div>
+    <p class="foot-copy">Built with HTML · CSS · JavaScript &nbsp;·&nbsp; CWorks © 2025</p>
+  </div>
+</footer>
+
+<script>
+  /* ── Cursor ── */
+  const cur = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx=0,my=0,rx=0,ry=0;
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cur.style.left = mx+'px'; cur.style.top = my+'px';
+  });
+  (function anim(){
+    rx += (mx-rx)*.1; ry += (my-ry)*.1;
+    ring.style.left = rx+'px'; ring.style.top = ry+'px';
+    requestAnimationFrame(anim);
+  })();
+  document.querySelectorAll('a,button').forEach(el => {
+    el.addEventListener('mouseenter', () => { cur.style.width='16px'; cur.style.height='16px'; });
+    el.addEventListener('mouseleave', () => { cur.style.width='10px'; cur.style.height='10px'; });
+  });
+
+  /* ── Nav ── */
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => navbar.classList.toggle('stuck', window.scrollY > 40), {passive:true});
+
+  /* ── Hamburger ── */
+  const hbg = document.getElementById('hamburger');
+  const mm  = document.getElementById('mobileMenu');
+  hbg.addEventListener('click', () => {
+    const o = mm.classList.toggle('open');
+    hbg.classList.toggle('open', o);
+    hbg.setAttribute('aria-expanded', o);
+    document.body.style.overflow = o ? 'hidden' : '';
+  });
+  mm.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    mm.classList.remove('open'); hbg.classList.remove('open');
+    hbg.setAttribute('aria-expanded', false); document.body.style.overflow = '';
+  }));
+
+  /* ── Reveal on scroll ── */
+  const ro = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); ro.unobserve(e.target); } });
+  }, {threshold:0.07, rootMargin:'0px 0px -48px 0px'});
+  document.querySelectorAll('.r').forEach(el => ro.observe(el));
+
+  /* ── Typing ── */
+  const phrases = ['Web Development.','UI / UX Design.','Graphic Design.','System Building.','Database Systems.'];
+  let pi=0,ci=0,del=false;
+  const tEl = document.getElementById('typing-text');
+  function type(){
+    const p = phrases[pi];
+    tEl.textContent = del ? p.slice(0,--ci) : p.slice(0,++ci);
+    if(!del && ci===p.length){ setTimeout(()=>{ del=true; type(); }, 1800); return; }
+    if(del && ci===0){ del=false; pi=(pi+1)%phrases.length; }
+    setTimeout(type, del ? 35 : 70);
+  }
+  type();
+
+  /* ════════════════════════════════════════
+     TEAM CARD ANIMATION SYSTEM
+     Each card cycles: photo (6s) → details (9s) → repeat
+  ════════════════════════════════════════ */
+  const PHOTO_DURATION   = 6000;
+  const DETAILS_DURATION = 9000;
+  const CARD_STAGGER     = 500;
+  const ENTRANCE_DELAY   = 400;
+
+  const allCards = Array.from(document.querySelectorAll('.team-card'));
+  let globalPaused = false;
+  const cardStates = allCards.map(() => ({
+    phase: 'photo', timer: null, paused: false, entered: false, remaining: 0, pausedAt: 0,
+  }));
+
+  function showPhoto(card, state) {
+    if (state.paused) return;
+    state.phase = 'photo';
+    card.querySelector('.card-details').classList.remove('visible');
+    clearTimeout(state.timer);
+    state.remaining = PHOTO_DURATION;
+    state.pausedAt = Date.now();
+    state.timer = setTimeout(() => showDetails(card, state), PHOTO_DURATION);
+  }
+
+  function showDetails(card, state) {
+    if (state.paused) return;
+    state.phase = 'details';
+    card.querySelector('.card-details').classList.add('visible');
+    clearTimeout(state.timer);
+    state.remaining = DETAILS_DURATION;
+    state.pausedAt = Date.now();
+    state.timer = setTimeout(() => showPhoto(card, state), DETAILS_DURATION);
+  }
+
+  function pauseCard(state) {
+    if (state.paused || !state.entered) return;
+    state.paused = true;
+    state.remaining = Math.max(0, state.remaining - (Date.now() - state.pausedAt));
+    clearTimeout(state.timer);
+  }
+
+  function resumeCard(card, state) {
+    if (!state.paused || !state.entered) return;
+    state.paused = false;
+    state.pausedAt = Date.now();
+    state.timer = setTimeout(
+      () => (state.phase === 'photo' ? showDetails : showPhoto)(card, state),
+      state.remaining
+    );
+  }
+
+  function enterCard(card, state, baseDelay) {
+    setTimeout(() => {
+      card.classList.add('entered');
+      state.entered = true;
+      setTimeout(() => { if (!globalPaused && !state.paused) showPhoto(card, state); }, 700);
+    }, baseDelay);
+  }
+
+  allCards.forEach((card, i) => {
+    card.addEventListener('click', () => {
+      const state = cardStates[i];
+      if (!state.entered) return;
+      if (state.paused) {
+        resumeCard(card, state);
+        card.style.outline = 'none';
+      } else {
+        pauseCard(state);
+        card.style.outline = '2px solid var(--crimson)';
+      }
+    });
+  });
+
+  const pauseBtn   = document.getElementById('teamPauseBtn');
+  const pauseIcon  = document.getElementById('pauseIcon');
+  const pauseLabel = document.getElementById('pauseLabel');
+  pauseBtn.addEventListener('click', () => {
+    globalPaused = !globalPaused;
+    pauseIcon.textContent  = globalPaused ? '▶' : '⏸';
+    pauseLabel.textContent = globalPaused ? 'Resume Animation' : 'Pause Animation';
+    allCards.forEach((card, i) => {
+      const state = cardStates[i];
+      if (globalPaused) {
+        pauseCard(state);
+      } else {
+        if (state.entered) resumeCard(card, state);
+      }
+    });
+  });
+
+  const teamSection = document.getElementById('team');
+  let teamTriggered = false;
+  const teamObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting && !teamTriggered) {
+        teamTriggered = true;
+        allCards.forEach((card, i) => enterCard(card, cardStates[i], ENTRANCE_DELAY + i * CARD_STAGGER));
+        teamObs.disconnect();
+      }
+    });
+  }, {threshold: 0.15});
+  teamObs.observe(teamSection);
+
+  /* ── FAQ accordion ── */
+  document.querySelectorAll('.faq-q').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item = btn.closest('.faq-item');
+      const isOpen = item.classList.contains('open');
+      // close all
+      document.querySelectorAll('.faq-item.open').forEach(el => {
+        el.classList.remove('open');
+        el.querySelector('.faq-q').setAttribute('aria-expanded', 'false');
+      });
+      if (!isOpen) {
+        item.classList.add('open');
+        btn.setAttribute('aria-expanded', 'true');
+      }
+    });
+    btn.addEventListener('keydown', e => { if(e.key==='Enter'||e.key===' '){ e.preventDefault(); btn.click(); } });
+  });
+
+  /* ── Contact form ── */
+  const form = document.getElementById('contact-form');
+  const fb   = document.getElementById('form-fb');
+  const fsub = document.getElementById('fsub');
+  function vf(id, eid, type) {
+    const el = document.getElementById(id), err = document.getElementById(eid);
+    if (!el.value.trim()) { err.textContent = 'Required.'; return false; }
+    if (type==='email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value)) { err.textContent = 'Invalid email.'; return false; }
+    err.textContent = ''; return true;
+  }
+  form && form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const ok = [vf('cn','nerr'), vf('ce','eerr','email'), vf('cp','perr'), vf('cm','merr')].every(Boolean);
+    if (!ok) return;
+    fsub.disabled = true;
+    fsub.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Sending…';
+    try {
+      const res  = await fetch(form.action, {method:'POST', body: new FormData(form)});
+      const data = await res.json();
+      fb.style.display = 'block';
+      if (data.success) {
+        fb.className = 'form-fb ok';
+        fb.textContent = "✓ Message sent! We'll be in touch soon.";
+        form.reset();
+      } else throw new Error();
+    } catch {
+      fb.style.display = 'block';
+      fb.className = 'form-fb err';
+      fb.textContent = 'Something went wrong. Try WhatsApp instead.';
+    } finally {
+      fsub.disabled = false;
+      fsub.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Send Message';
+    }
+  });
+</script>
+</body>
+</html>
